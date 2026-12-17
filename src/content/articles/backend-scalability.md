@@ -3,7 +3,7 @@ title: "Lessons about Backend Scalability, part 1"
 date: "2025-05-14"
 lang: "en"
 source: "https://blog.stackademic.com/lessons-about-backend-scalability-part-1-60b7bcd808e5"
-topics: [Infrastructure]
+topics: [Foundations]
 ---
 
 ![Backend scalability](/media/backend-scalability0.png)

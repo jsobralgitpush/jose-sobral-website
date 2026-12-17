@@ -19,6 +19,8 @@ topics: [Applications, AI]
 ---
 ```
 
+Use `topics: [Books]` for articles about books. They appear in Writing alongside other articles.
+
 ## Cloudflare Pages
 
 Connect the repository with `main` as the production branch. Use the repository root, build with `npm run build`, and publish `dist`.

@@ -3,7 +3,7 @@ title: "The rise of GraphQL"
 date: "2023-11-10"
 lang: "en"
 source: "https://blog.stackademic.com/the-rise-of-graphql-2c3ce484ebfd"
-topics: [Applications]
+topics: [Foundations]
 ---
 
 ![Graphql](/media/graphql0.png)

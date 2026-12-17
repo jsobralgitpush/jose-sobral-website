@@ -13,16 +13,6 @@ const filters = [undefined, ...topics].map((value) => ({
   matches: value ? posts.filter((p) => p.data.topics.includes(value)) : posts,
 }));
 const results = filters.find((filter) => filter.value === topic)!.matches;
-const groups = [
-  {
-    title: "Engineering articles",
-    entries: results.filter((p) => p.data.lang === "en"),
-  },
-  {
-    title: "Earlier essays in Portuguese",
-    entries: results.filter((p) => p.data.lang === "pt-BR"),
-  },
-];
 ---
 
 <Layout
@@ -42,26 +32,20 @@ const groups = [
       </a>
     ))}
   </div>
-  {groups.map(
-    ({ title, entries }) =>
-      entries.length > 0 && (
-        <section>
-          <h2>{title}</h2>
-          {entries.map((post) => (
-            <a class="entry" href={"/writing/" + post.id + "/"}>
-              <div class="meta">
-                {[metadata(post), ...post.data.topics, post.data.topic]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </div>
-              <h3 lang={post.data.lang}>
-                {post.data.title}
-                <ArrowUpRight size={19} />
-              </h3>
-            </a>
-          ))}
-        </section>
-      ),
+  {results.length > 0 && (
+    <section aria-label="Articles">
+      {results.map((post) => (
+        <a class="entry" href={"/writing/" + post.id + "/"}>
+          <div class="meta">
+            {[metadata(post), ...post.data.topics].join(" · ")}
+          </div>
+          <h2 lang={post.data.lang}>
+            {post.data.title}
+            <ArrowUpRight size={19} />
+          </h2>
+        </a>
+      ))}
+    </section>
   )}
   {results.length === 0 && (
     <section>

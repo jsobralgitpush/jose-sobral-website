@@ -11,7 +11,6 @@ export const collections = {
       date: z.coerce.date(),
       lang: z.string().default("en"),
       source: z.url().optional(),
-      topic: z.string().optional(),
       topics: z.array(z.enum(topics)).default([]),
     }),
   }),

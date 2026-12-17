@@ -216,7 +216,8 @@ article > a {
   color: var(--muted);
   margin: 18px 0 8px;
 }
-h3 {
+h3,
+.entry h2 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -225,7 +226,8 @@ h3 {
   line-height: 1.35;
   letter-spacing: -0.03em;
 }
-h3 svg {
+h3 svg,
+.entry h2 svg {
   flex: none;
   margin-top: 4px;
 }
@@ -317,7 +319,8 @@ article h1 {
   .cards {
     gap: 14px;
   }
-  h3 {
+  h3,
+  .entry h2 {
     font-size: 18px;
   }
   .meta {
@@ -340,6 +343,9 @@ article h1 {
     width: 100%;
     justify-content: space-between;
     gap: 5px;
+    font-size: clamp(12px, 3.6vw, 14px);
+    flex-wrap: wrap;
+    row-gap: 18px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -377,4 +383,16 @@ article h1 {
   .prose {
     font-size: 17px;
   }
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.6em;
+  border-bottom: 1px solid var(--line);
 }

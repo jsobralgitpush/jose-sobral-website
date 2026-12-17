@@ -1,12 +1,17 @@
 export const topics = [
+  "Foundations",
   "Applications",
   "AI",
-  "Model",
   "Infrastructure",
   "Codex",
+  "Books",
 ] as const;
 export type Topic = (typeof topics)[number];
 
+export function topicSlug(topic: Topic) {
+  return topic.toLowerCase().replaceAll(" ", "-");
+}
+
 export function topicUrl(topic?: Topic) {
-  return topic ? `/writing/topic/${topic.toLowerCase()}/` : "/writing/";
+  return topic ? `/writing/topic/${topicSlug(topic)}/` : "/writing/";
 }

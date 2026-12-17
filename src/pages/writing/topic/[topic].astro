@@ -1,10 +1,10 @@
 ---
 import Archive from "../../../components/Archive.astro";
-import { topics } from "../../../topics";
+import { topics, topicSlug } from "../../../topics";
 
 export function getStaticPaths() {
   return topics.map((topic) => ({
-    params: { topic: topic.toLowerCase() },
+    params: { topic: topicSlug(topic) },
     props: { topic },
   }));
 }
