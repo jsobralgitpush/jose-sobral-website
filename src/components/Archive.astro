@@ -17,16 +17,12 @@ const notes = results.filter((post) => post.data.book);
 const groups = [
   {
     title: "Engineering articles",
-    entries: results.filter((p) => !p.data.book && p.data.lang === "en"),
+    entries: results.filter((p) => !p.data.book),
   },
   {
     title: "Book Notes",
     id: "book-notes",
     entries: notes,
-  },
-  {
-    title: "Earlier essays in Portuguese",
-    entries: results.filter((p) => !p.data.book && p.data.lang === "pt-BR"),
   },
 ];
 ---
@@ -61,15 +57,7 @@ const groups = [
           {entries.map((post) => (
             <a class="entry" href={"/writing/" + post.id + "/"}>
               <div class="meta">
-                {[
-                  metadata(post),
-                  ...post.data.topics,
-                  post.data.topic,
-                  post.data.book &&
-                    (post.data.lang === "pt-BR" ? "Portuguese" : "English"),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
+                {[metadata(post), ...post.data.topics].join(" · ")}
               </div>
               <h3 lang={post.data.lang}>
                 {post.data.title}

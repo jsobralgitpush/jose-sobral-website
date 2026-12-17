@@ -25,9 +25,9 @@ Add a `book` section to an article’s front matter to list it under Book Notes 
 
 ```yaml
 book:
-  title: "Built to Last"
-  authors: "Jim Collins and Jerry I. Porras"
-  summary: "Four lessons on how companies preserve their values while adapting to change."
+  title: "The Art of Software Testing"
+  authors: "Glenford J. Myers, Corey Sandler and Tom Badgett"
+  summary: "How boundary values and coverage help uncover gaps in a test suite."
 ```
 
 ## Cloudflare Pages

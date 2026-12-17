@@ -18,7 +18,6 @@ export const collections = {
         })
         .optional(),
       source: z.url().optional(),
-      topic: z.string().optional(),
       topics: z.array(z.enum(topics)).default([]),
     }),
   }),

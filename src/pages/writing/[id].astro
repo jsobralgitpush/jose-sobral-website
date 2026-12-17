@@ -31,7 +31,6 @@ const { Content } = await render(post);
           · <a href={topicUrl(topic)}>{topic}</a>
         </Fragment>
       ))}
-      {post.data.topic && <Fragment> · {post.data.topic}</Fragment>}
     </div>
     {post.data.book && (
       <p>
