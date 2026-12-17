@@ -1,13 +1,9 @@
 ---
-title: "How to Find Gaps in a Test Suite"
+title: "The Art of Software Testing, from Glenford Myers"
 date: "2023-08-28"
 lang: "en"
 source: "https://medium.com/@JSobral/the-art-of-software-testing-from-glenford-myers-871ac1073264"
-topics: [Foundations]
-book:
-  title: "The Art of Software Testing"
-  authors: "Glenford J. Myers, Corey Sandler and Tom Badgett"
-  summary: "How do you spot what an AI-generated test suite missed? I revisit boundary values, coverage and test design with examples from React, Python and GitLab."
+topics: [Books]
 ---
 
 ![Software testing](/media/software-testing0.jpeg)

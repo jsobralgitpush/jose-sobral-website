@@ -2,8 +2,9 @@ export const topics = [
   "Foundations",
   "Applications",
   "AI",
-  "Modern Infrastructure",
+  "Infrastructure",
   "Codex",
+  "Books",
 ] as const;
 export type Topic = (typeof topics)[number];
 

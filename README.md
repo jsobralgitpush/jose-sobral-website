@@ -19,16 +19,7 @@ topics: [Applications, AI]
 ---
 ```
 
-### Book Notes
-
-Add a `book` section to an article’s front matter to list it under Book Notes at `/writing/#book-notes`. Topic filters still apply. Keep the article title and the book title separate. Use an English summary and set `lang` to the language of the full article.
-
-```yaml
-book:
-  title: "The Art of Software Testing"
-  authors: "Glenford J. Myers, Corey Sandler and Tom Badgett"
-  summary: "How boundary values and coverage help uncover gaps in a test suite."
-```
+Use `topics: [Books]` for articles about books. They appear in Writing alongside other articles.
 
 ## Cloudflare Pages
 

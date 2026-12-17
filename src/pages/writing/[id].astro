@@ -19,12 +19,6 @@ const { Content } = await render(post);
     <h1 lang={post.data.lang}>{post.data.title}</h1>
     <div class="meta">
       {metadata(post)}
-      {post.data.book && (
-        <Fragment>
-          {" "}
-          · <a href="/writing/#book-notes">Book Notes</a>
-        </Fragment>
-      )}
       {post.data.topics.map((topic) => (
         <Fragment>
           {" "}
@@ -32,11 +26,6 @@ const { Content } = await render(post);
         </Fragment>
       ))}
     </div>
-    {post.data.book && (
-      <p>
-        Based on <cite>{post.data.book.title}</cite> by {post.data.book.authors}
-      </p>
-    )}
     <div class="prose" lang={post.data.lang}>
       <Content />
     </div>
