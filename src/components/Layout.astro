@@ -1,0 +1,72 @@
+---
+import "@fontsource-variable/inter/index.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import { Moon, Sun, ArrowUp } from "@lucide/astro";
+import "../style.css";
+const { title = "José Sobral — Software Engineer", writing = false } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content={
+        writing
+          ? title + " — Writing by José Sobral"
+          : "José Sobral, software engineer in Rio de Janeiro. Backend services, AI systems, projects and technical articles."
+      }
+    />
+    <link rel="icon" href="/mark.svg" />
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle(
+          "dark",
+          localStorage.theme === "dark",
+        );
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header id="top">
+      <a class="logo" href="/" aria-label="José Sobral home">
+        JS<span>.</span>
+      </a>
+      <nav>
+        <a class:list={{ active: !writing }} href="/">
+          Home
+        </a>
+        <a class:list={{ active: writing }} href="/writing/">
+          Writing
+        </a>
+        <a href="/#projects">Projects</a>
+        <a href="/#experience">Experience</a>
+      </nav>
+      <button aria-label="Toggle dark mode" id="theme">
+        <Moon size={20} />
+        <Sun size={20} />
+      </button>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      © {new Date().getFullYear()} José Sobral{" "}
+      <a href="#top">
+        Back to top <ArrowUp size={15} />
+      </a>
+    </footer>
+    <script>
+      document.querySelector("#theme")?.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        try {
+          localStorage.theme = dark ? "dark" : "light";
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+---
+import Layout from "./Layout.astro";
+import { posts, metadata } from "../posts";
+import { topics, topicUrl, type Topic } from "../topics";
+import { ArrowUpRight } from "@lucide/astro";
+
+interface Props {
+  topic?: Topic;
+}
+const { topic } = Astro.props;
+const filters = [undefined, ...topics].map((value) => ({
+  value,
+  matches: value ? posts.filter((p) => p.data.topics.includes(value)) : posts,
+}));
+const results = filters.find((filter) => filter.value === topic)!.matches;
+const groups = [
+  {
+    title: "Engineering articles",
+    entries: results.filter((p) => p.data.lang === "en"),
+  },
+  {
+    title: "Earlier essays in Portuguese",
+    entries: results.filter((p) => p.data.lang === "pt-BR"),
+  },
+];
+---
+
+<Layout
+  writing
+  title={topic ? `${topic} — Writing — José Sobral` : "Writing — José Sobral"}
+>
+  <h1>
+    Writing<span>.</span>
+  </h1>
+  <div class="filters" role="navigation" aria-label="Filter articles by topic">
+    {filters.map(({ value, matches }) => (
+      <a
+        href={topicUrl(value)}
+        aria-current={topic === value ? "page" : undefined}
+      >
+        {value ?? "All"} <span>{matches.length}</span>
+      </a>
+    ))}
+  </div>
+  {groups.map(
+    ({ title, entries }) =>
+      entries.length > 0 && (
+        <section>
+          <h2>{title}</h2>
+          {entries.map((post) => (
+            <a class="entry" href={"/writing/" + post.id + "/"}>
+              <div class="meta">
+                {[metadata(post), ...post.data.topics, post.data.topic]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </div>
+              <h3 lang={post.data.lang}>
+                {post.data.title}
+                <ArrowUpRight size={19} />
+              </h3>
+            </a>
+          ))}
+        </section>
+      ),
+  )}
+  {results.length === 0 && (
+    <section>
+      <h2>No articles about {topic} yet.</h2>
+      <p>
+        <a href="/writing/">View all articles →</a>
+      </p>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: -12px 0 34px;
+  }
+  .filters a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 520;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+  }
+  .filters span {
+    font: 12px var(--mono);
+    color: var(--muted);
+  }
+  .filters a:hover {
+    border-color: var(--accent);
+  }
+  .filters [aria-current] {
+    color: var(--paper);
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .filters [aria-current] span {
+    color: inherit;
+  }
+</style>

@@ -1,0 +1,142 @@
+---
+import Layout from "../components/Layout.astro";
+import Art from "../components/Art.astro";
+import { Image } from "astro:assets";
+import rio from "../rio.png";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Mail,
+  MapPin,
+  Workflow,
+  Layers,
+} from "@lucide/astro";
+import { siGithub } from "simple-icons";
+import { posts, metadata } from "../posts";
+const github = "https://github.com/jsobralgitpush";
+const linkedin = "https://www.linkedin.com/in/jos%C3%A9-sobral-80a6aa119/";
+const projects = [
+  {
+    name: "Agent Runtime",
+    slug: "agent-runtime",
+    icon: Workflow,
+    description:
+      "A workflow engine that runs LLM and tool calls in sequence, saves progress in PostgreSQL and tracks the cost of each step.",
+    stack: "Python · FastAPI · PostgreSQL",
+  },
+  {
+    name: "Concurrent Python",
+    slug: "concurrent-python",
+    icon: Layers,
+    description:
+      "A Django sandbox for exploring how to run multiple tasks concurrently with Python futures.",
+    stack: "Python · Django",
+  },
+];
+---
+
+<Layout>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">
+        <i></i> Software Engineer
+      </div>
+      <h1>
+        José Sobral<span>.</span>
+      </h1>
+      <p>
+        I build backend services and AI systems. Here I share what I’m working
+        on and what I learn along the way.
+      </p>
+      <div class="place">
+        <MapPin size={16} /> Rio de Janeiro, Brazil
+      </div>
+      <div class="actions">
+        <a class="cta" href="mailto:jose.sobral95@gmail.com">
+          <Mail size={17} />
+          Get in touch
+        </a>
+        <a href={github} aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="22" fill="currentColor">
+            <path d={siGithub.path} />
+          </svg>
+        </a>
+        <a href={linkedin} aria-label="LinkedIn" title="LinkedIn">
+          <svg width="21" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2Q0 0 2 0M3.5 9h3.6v11.5H3.5zM5.3 3a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 1 0 0-4.2M10 9h3.4v1.6c2-3.2 7.3-2.5 7.3 3v6.9h-3.6v-6c0-3.4-3.6-3.4-3.6 0v6H10z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <Image
+      src={rio}
+      alt="Sugarloaf Mountain and its cable car over Guanabara Bay"
+      width={1152}
+      priority
+      class="rio"
+    />
+  </div>
+  <section>
+    <div class="heading">
+      <h2>Latest writing</h2>
+      <a href="/writing/">
+        View all articles <ArrowRight size={17} />
+      </a>
+    </div>
+    <div class="cards">
+      {posts.slice(0, 3).map((post) => (
+        <a class="card" href={"/writing/" + post.id + "/"}>
+          <Art id={post.id} />
+          <div class="meta">{metadata(post)}</div>
+          <h3>
+            {post.data.title}
+            <ArrowUpRight size={19} />
+          </h3>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section id="projects">
+    <div class="heading">
+      <h2>Selected projects</h2>
+      <a href={github + "?tab=repositories"}>
+        GitHub <ArrowUpRight size={17} />
+      </a>
+    </div>
+    <div class="projects">
+      {projects.map((item) => (
+        <a href={github + "/" + item.slug}>
+          <item.icon size={26} color="var(--accent)" />
+          <h3>
+            {item.name}
+            <ArrowUpRight size={20} />
+          </h3>
+          <p>{item.description}</p>
+          <div class="meta">{item.stack}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section id="experience">
+    <div class="heading">
+      <h2>Experience</h2>
+      <a href={linkedin}>
+        LinkedIn <ArrowUpRight size={17} />
+      </a>
+    </div>
+    <h3>Software Engineer at RecruitRobin</h3>
+    <p>
+      I build integrations with applicant tracking systems, automate email and
+      calendar workflows, and keep recruitment services running reliably in
+      production.
+    </p>
+    <p>
+      Over seven years in software engineering, I’ve also led technical work on
+      an international team. I’m currently exploring how to make AI agents
+      easier to monitor and evaluate.
+    </p>
+  </section>
+</Layout>

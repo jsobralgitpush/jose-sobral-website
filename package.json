@@ -1,0 +1,20 @@
+{
+  "name": "jose-sobral-portfolio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2"
+  },
+  "devDependencies": {
+    "@lucide/astro": "^1.94.0",
+    "astro": "^7.5.2",
+    "node": "^22.23.4",
+    "simple-icons": "^16.41.0"
+  }
+}

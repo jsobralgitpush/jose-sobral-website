@@ -1,0 +1,39 @@
+---
+import Layout from "../../components/Layout.astro";
+import { posts, metadata } from "../../posts";
+import { topicUrl } from "../../topics";
+import { render } from "astro:content";
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout writing title={post.data.title}>
+  <article>
+    <a href="/writing/">
+      <ArrowLeft size={17} /> All articles
+    </a>
+    <h1 lang={post.data.lang}>{post.data.title}</h1>
+    <div class="meta">
+      {metadata(post)}
+      {post.data.topics.map((topic) => (
+        <Fragment>
+          {" "}
+          · <a href={topicUrl(topic)}>{topic}</a>
+        </Fragment>
+      ))}
+      {post.data.topic && <Fragment> · {post.data.topic}</Fragment>}
+    </div>
+    <div class="prose" lang={post.data.lang}>
+      <Content />
+    </div>
+    {post.data.source && (
+      <a href={post.data.source}>
+        Original on Medium <ArrowUpRight size={17} />
+      </a>
+    )}
+  </article>
+</Layout>
