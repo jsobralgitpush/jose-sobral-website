@@ -4,6 +4,10 @@ date: "2016-10-22"
 lang: "pt-BR"
 source: "https://medium.com/@JSobral/4-ensinamentos-sobre-o-que-%C3%A9-ser-uma-empresa-vision%C3%A1ria-por-jim-collins-em-feitas-para-durar-2d01270988b6"
 topic: "Business"
+book:
+  title: "Built to Last"
+  authors: "Jim Collins and Jerry I. Porras"
+  summary: "Four lessons from Feitas para Durar on how companies keep their core values while changing the way they work."
 ---
 
 No livro Built to Last, de Jim Collins, o autor busca o denominador comum entre empresas centenárias que, muito mais que lucros vultosos, fizeram história. Jim é professor pela Stanford Graduate School of Business e uma de suas maiores motivações para escrever o livro e buscar esse diferencial nessas empresas, fora lecionando uma aula de Business and Growth na ano de 1985. Nessa aula, Jim estava falando sobre como construir empresas visionárias do zero e, para isso, utilizava-se de exemplos como a Apple e IBM; contudo, um aluno no meio de sua aula fez a seguinte pergunta: “Mas como você sabe, professor, que a Apple ou a IBM são o que elas são necessariamente pelo o que elas fizeram? Como você pode nos garantir que não fora simplesmente um jogo de sorte ou de acaso que tornaram essas e muitas outras empresas o que elas são hoje?” Não saber responder essa pergunta naquele momento e, pesquisando posteriormente, não ter achado nenhuma pessoa que já tenha respondido essa pergunta ou tivera tocado nesse assunto, se tornou o Headstart para Jim escrever seu livro. O livro Built To Last vem então, após 15 anos de pesquisa de Jim, com o intuito de responder essa pergunta feita por seu aluno em 1985. Nesse artigo, irei enumerar os 4 principais pontos levantados pelo autor e, consequentemente, os 4 aspectos que comprovam que, para ser uma empresa visionária, precisa-se de muito mais que sorte.

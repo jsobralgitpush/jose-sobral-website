@@ -19,6 +19,17 @@ topics: [Applications, AI]
 ---
 ```
 
+## Books
+
+Add a `book` section to an article’s front matter to list it on `/books/` as well as in Writing. Keep the article title and the book title separate. Use an English summary and set `lang` to the language of the full article.
+
+```yaml
+book:
+  title: "Built to Last"
+  authors: "Jim Collins and Jerry I. Porras"
+  summary: "Four lessons on how companies preserve their values while adapting to change."
+```
+
 ## Cloudflare Pages
 
 Connect the repository with `main` as the production branch. Use the repository root, build with `npm run build`, and publish `dist`.

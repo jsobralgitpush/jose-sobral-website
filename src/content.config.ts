@@ -10,6 +10,13 @@ export const collections = {
       title: z.string(),
       date: z.coerce.date(),
       lang: z.string().default("en"),
+      book: z
+        .object({
+          title: z.string().min(1),
+          authors: z.string().min(1),
+          summary: z.string().min(1),
+        })
+        .optional(),
       source: z.url().optional(),
       topic: z.string().optional(),
       topics: z.array(z.enum(topics)).default([]),

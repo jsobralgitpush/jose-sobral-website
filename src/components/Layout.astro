@@ -3,8 +3,11 @@ import "@fontsource-variable/inter/index.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import { Moon, Sun, ArrowUp } from "@lucide/astro";
 import "../style.css";
-const { title = "José Sobral — Software Engineer", writing = false } =
-  Astro.props;
+const {
+  title = "José Sobral — Software Engineer",
+  writing = false,
+  books = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -16,9 +19,11 @@ const { title = "José Sobral — Software Engineer", writing = false } =
     <meta
       name="description"
       content={
-        writing
-          ? title + " — Writing by José Sobral"
-          : "José Sobral, software engineer in Rio de Janeiro. Backend services, AI systems, projects and technical articles."
+        books
+          ? "Book summaries and reading notes by José Sobral."
+          : writing
+            ? title + " — Writing by José Sobral"
+            : "José Sobral, software engineer in Rio de Janeiro. Backend services, AI systems, projects and technical articles."
       }
     />
     <link rel="icon" href="/mark.svg" />
@@ -37,11 +42,14 @@ const { title = "José Sobral — Software Engineer", writing = false } =
         JS<span>.</span>
       </a>
       <nav>
-        <a class:list={{ active: !writing }} href="/">
+        <a class:list={{ active: !writing && !books }} href="/">
           Home
         </a>
         <a class:list={{ active: writing }} href="/writing/">
           Writing
+        </a>
+        <a class:list={{ active: books }} href="/books/">
+          Books
         </a>
         <a href="/#projects">Projects</a>
         <a href="/#experience">Experience</a>

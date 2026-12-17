@@ -19,6 +19,7 @@ const { Content } = await render(post);
     <h1 lang={post.data.lang}>{post.data.title}</h1>
     <div class="meta">
       {metadata(post)}
+      {post.data.book && <Fragment> · <a href="/books/">Books</a></Fragment>}
       {post.data.topics.map((topic) => (
         <Fragment>
           {" "}
