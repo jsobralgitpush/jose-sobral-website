@@ -19,9 +19,9 @@ topics: [Applications, AI]
 ---
 ```
 
-## Books
+### Book Notes
 
-Add a `book` section to an article’s front matter to list it on `/books/` as well as in Writing. Keep the article title and the book title separate. Use an English summary and set `lang` to the language of the full article.
+Add a `book` section to an article’s front matter to list it under Book Notes at `/writing/#book-notes`. Topic filters still apply. Keep the article title and the book title separate. Use an English summary and set `lang` to the language of the full article.
 
 ```yaml
 book:

@@ -1,5 +1,5 @@
 ---
-title: "The Art of Software Testing, from Glenford Myers"
+title: "How to Find Gaps in a Test Suite"
 date: "2023-08-28"
 lang: "en"
 source: "https://medium.com/@JSobral/the-art-of-software-testing-from-glenford-myers-871ac1073264"

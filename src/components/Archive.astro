@@ -13,14 +13,20 @@ const filters = [undefined, ...topics].map((value) => ({
   matches: value ? posts.filter((p) => p.data.topics.includes(value)) : posts,
 }));
 const results = filters.find((filter) => filter.value === topic)!.matches;
+const notes = results.filter((post) => post.data.book);
 const groups = [
   {
     title: "Engineering articles",
-    entries: results.filter((p) => p.data.lang === "en"),
+    entries: results.filter((p) => !p.data.book && p.data.lang === "en"),
+  },
+  {
+    title: "Book Notes",
+    id: "book-notes",
+    entries: notes,
   },
   {
     title: "Earlier essays in Portuguese",
-    entries: results.filter((p) => p.data.lang === "pt-BR"),
+    entries: results.filter((p) => !p.data.book && p.data.lang === "pt-BR"),
   },
 ];
 ---
@@ -41,16 +47,27 @@ const groups = [
         {value ?? "All"} <span>{matches.length}</span>
       </a>
     ))}
+    {notes.length > 0 && (
+      <a class="jump" href="#book-notes">
+        Book Notes ↓
+      </a>
+    )}
   </div>
   {groups.map(
-    ({ title, entries }) =>
+    ({ title, id, entries }) =>
       entries.length > 0 && (
-        <section>
+        <section id={id}>
           <h2>{title}</h2>
           {entries.map((post) => (
             <a class="entry" href={"/writing/" + post.id + "/"}>
               <div class="meta">
-                {[metadata(post), ...post.data.topics, post.data.topic]
+                {[
+                  metadata(post),
+                  ...post.data.topics,
+                  post.data.topic,
+                  post.data.book &&
+                    (post.data.lang === "pt-BR" ? "Portuguese" : "English"),
+                ]
                   .filter(Boolean)
                   .join(" · ")}
               </div>
@@ -58,6 +75,15 @@ const groups = [
                 {post.data.title}
                 <ArrowUpRight size={19} />
               </h3>
+              {post.data.book && (
+                <div class="note">
+                  <p>{post.data.book.summary}</p>
+                  <p class="reference">
+                    Based on <cite>{post.data.book.title}</cite> by{" "}
+                    {post.data.book.authors}
+                  </p>
+                </div>
+              )}
             </a>
           ))}
         </section>
@@ -89,6 +115,21 @@ const groups = [
     font-weight: 520;
     border-radius: 24px;
     border: 1px solid var(--line);
+  }
+  .filters .jump {
+    border: none;
+    color: var(--link);
+    margin-left: auto;
+    padding-inline: 0;
+  }
+  .jump:hover {
+    text-decoration: underline;
+  }
+  .note p {
+    margin-top: 8px;
+  }
+  .reference {
+    font-size: 14px;
   }
   .filters span {
     font: 12px var(--mono);

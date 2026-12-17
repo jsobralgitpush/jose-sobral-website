@@ -1,5 +1,5 @@
 ---
-title: "4 ensinamentos sobre o que é ser uma Empresa Visionária por Jim Collins em Feitas para Durar"
+title: "Quatro lições de Feitas para Durar sobre empresas visionárias"
 date: "2016-10-22"
 lang: "pt-BR"
 source: "https://medium.com/@JSobral/4-ensinamentos-sobre-o-que-%C3%A9-ser-uma-empresa-vision%C3%A1ria-por-jim-collins-em-feitas-para-durar-2d01270988b6"
