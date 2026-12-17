@@ -378,3 +378,15 @@ article h1 {
     font-size: 17px;
   }
 }
+.prose table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.6em;
+  border-bottom: 1px solid var(--line);
+}

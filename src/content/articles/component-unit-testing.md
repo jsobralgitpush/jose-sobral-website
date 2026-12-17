@@ -3,7 +3,7 @@ title: "Component Unit Test fundamentals"
 date: "2023-10-02"
 lang: "en"
 source: "https://blog.stackademic.com/component-unit-test-fundamentals-9d9174033ccf"
-topics: [Applications]
+topics: [Foundations]
 ---
 
 I have to be honest with you: on my previous experiences working with React, I've procrastinated a lot on deep dive at component unit testing. Unlike other concepts (like states, props, life cycles), test is a knowledge which you wont learn only by doing over and over again: **know the fundamentals of testing is essential to know what to test.**

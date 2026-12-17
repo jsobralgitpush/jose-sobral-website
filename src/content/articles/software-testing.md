@@ -3,7 +3,7 @@ title: "The Art of Software Testing, from Glenford Myers"
 date: "2023-08-28"
 lang: "en"
 source: "https://medium.com/@JSobral/the-art-of-software-testing-from-glenford-myers-871ac1073264"
-topics: [Applications, AI, Model]
+topics: [Foundations]
 ---
 
 ![Software testing](/media/software-testing0.jpeg)

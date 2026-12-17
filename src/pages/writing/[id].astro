@@ -32,7 +32,7 @@ const { Content } = await render(post);
     </div>
     {post.data.source && (
       <a href={post.data.source}>
-        Original on Medium <ArrowUpRight size={17} />
+        Original on {new URL(post.data.source).hostname === "dev.to" ? "DEV" : "Medium"} <ArrowUpRight size={17} />
       </a>
     )}
   </article>
